@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    ticket_insights:
+      name: ticket-insights
+      schedule:
+        quartz_cron_expression: "0 30 1 * * ?"
+        timezone_id: UTC
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: build
+          python_wheel_task:
+            package_name: ticket_insights
+            entry_point: ticket-insights
+            parameters:
+              - --exports=${var.volume}/exports
+              - --output=${var.volume}/lakehouse
+              - --report=${var.volume}/report.html
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ../dist/*.whl

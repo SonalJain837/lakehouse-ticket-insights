@@ -1,0 +1,27 @@
+[project]
+name = "ticket-insights"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Databricks supplies PySpark and Delta, so they are extras for local use.
+dependencies = ["anthropic>=2.25"]
+
+[project.optional-dependencies]
+local = ["pyspark==4.0.1", "delta-spark==4.0.0"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+ticket-insights = "ticket_insights.job:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

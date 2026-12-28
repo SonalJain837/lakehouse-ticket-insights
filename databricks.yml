@@ -1,0 +1,21 @@
+bundle:
+  name: ticket-insights
+
+variables:
+  volume:
+    description: Unity Catalog volume that holds exports, tables and reports
+    default: /Volumes/main/default/ticket_insights
+
+artifacts:
+  wheel:
+    type: whl
+    build: python -m build --wheel
+    path: .
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
